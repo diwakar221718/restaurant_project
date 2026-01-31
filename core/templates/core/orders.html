@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>My Orders</h2>
+{% if orders %}
+    {% for order in orders %}
+        <div style="border:1px solid #ccc;padding:8px;margin:8px 0;">
+            <strong>Order #{{ order.id }}</strong> — ₹{{ order.total_amount }} — {{ order.status }}<br>
+            <small>{{ order.ordered_at }}</small>
+            <ul>
+            {% for it in order.items.all %}
+                <li>{{ it.item.name }} x {{ it.quantity }} (₹{{ it.unit_price }})</li>
+            {% endfor %}
+            </ul>
+            Payment: {% if order.payment %}{{ order.payment.status }}{% else %}No payment record{% endif %}
+        </div>
+    {% endfor %}
+{% else %}
+<p>No orders yet.</p>
+{% endif %}
+{% endblock %}

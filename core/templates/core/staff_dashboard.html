@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Staff Dashboard</h2>
+
+<form method="get">
+    <label>Filter by status:</label>
+    <select name="status">
+        <option value="">All</option>
+        <option value="CREATED" {% if status=='CREATED' %}selected{% endif %}>Created</option>
+        <option value="PREPARING" {% if status=='PREPARING' %}selected{% endif %}>Preparing</option>
+        <option value="READY" {% if status=='READY' %}selected{% endif %}>Ready</option>
+        <option value="SERVED" {% if status=='SERVED' %}selected{% endif %}>Served</option>
+    </select>
+    <button class="btn" type="submit">Filter</button>
+</form>
+
+<table border="1" cellpadding="6" cellspacing="0" style="width:100%;margin-top:12px">
+<tr><th>ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Ordered</th><th>Payment</th><th>Actions</th></tr>
+{% for order in orders %}
+<tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.customer.user.username }}</td>
+    <td>₹{{ order.total_amount }}</td>
+    <td>{{ order.status }}</td>
+    <td>{{ order.ordered_at }}</td>
+    <td>{% if order.payment %}{{ order.payment.status }}{% else %}No{% endif %}</td>
+    <td>
+        <form action="{% url 'staff_update_order' %}" method="post" style="display:inline">
+            {% csrf_token %}
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+            <input type="hidden" name="action" value="status">
+            <select name="new_status">
+                <option value="CREATED">Created</option>
+                <option value="PREPARING">Preparing</option>
+                <option value="READY">Ready</option>
+                <option value="SERVED">Served</option>
+            </select>
+            <button class="btn">Update</button>
+        </form>
+
+        <form action="{% url 'staff_update_order' %}" method="post" style="display:inline;margin-left:6px">
+            {% csrf_token %}
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+            <input type="hidden" name="action" value="mark_paid">
+            <button class="btn">Mark Paid</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

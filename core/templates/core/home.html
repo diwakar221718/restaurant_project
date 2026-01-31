@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Welcome to the Restaurant</h1>
+<p><b>order food and book table</b></p>
+<div>
+    {% for item in latest_items %}
+    <div style="border:1px solid #ddd;padding:8px;margin:8px 0;">
+        <strong>{{ item.name }}</strong> — ₹{{ item.price }}<br>
+        <small>{{ item.description }}</small>
+        <div><a class="btn" href="{% url 'add_to_cart' item.id %}">Add</a></div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

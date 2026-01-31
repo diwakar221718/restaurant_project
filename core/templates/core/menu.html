@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Menu</h2>
+{% for item in items %}
+<div style="border:1px solid #eee;padding:10px;margin-bottom:8px;">
+    <strong>{{ item.name }}</strong> — ₹{{ item.price }}<br>
+    {{ item.description }}<br>
+    <a class="btn" href="{% url 'add_to_cart' item.id %}">Add to cart</a>
+</div>
+{% endfor %}
+{% endblock %}

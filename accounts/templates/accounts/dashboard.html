@@ -1,0 +1,13 @@
+{% comment %} {% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Welcome, {{ user.username }}</h2>
+
+<p>This is your dashboard where you can view your orders and reservations.</p>
+
+<ul>
+    <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+    <li><a href="{% url 'reservation' %}">My Reservations</a></li>
+    <li><a href="{% url 'logout' %}">Logout</a></li>
+</ul>
+{% endblock %} {% endcomment %}

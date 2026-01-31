@@ -1,0 +1,19 @@
+
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Signup</h2>
+{% if messages %}
+<ul style="color:red">
+    {% for msg in messages %}<li>{{ msg }}</li>{% endfor %}
+</ul>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <label>Username</label><br><input type="text" name="username" required><br>
+    <label>Password</label><br><input type="password" name="password" required><br>
+    <label>Phone</label><br><input type="text" name="phone"><br><br>
+    <button class="btn" type="submit">Create account</button>
+</form>
+<p>Have an account? <a href="{% url 'login' %}">Login</a></p>
+{% endblock %}
+

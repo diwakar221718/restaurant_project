@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1><u>Your Dashboard</u></h1>
+<h3><i>Welcome, {{ user.username }}</i></h3>
+<p>This is your dashboard where you can view your orders and reservations.</p>
+
+<div style="display:flex;gap:8px;margin-bottom:12px;">
+    <a class="btn" href="{% url 'menu' %}">View Menu</a>
+    <a class="btn" href="{% url 'view_cart' %}">Cart</a>
+    <a class="btn" href="{% url 'my_orders' %}">My Orders</a>
+    <a class="btn" href="{% url 'reservation' %}">Reserve Table</a>
+</div>
+
+<h3>Recent Orders</h3>
+{% if recent_orders %}
+<ul>
+    {% for o in recent_orders %}
+        <li>Order #{{ o.id }} — ₹{{ o.total_amount }} — {{ o.status }} ({{ o.ordered_at }})</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No recent orders.</p>
+{% endif %}
+{% endblock %}

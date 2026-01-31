@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Checkout</h2>
+{% if items %}
+<ul>
+    {% for i in items %}
+    <li>{{ i.item.name }} x {{ i.qty }} — ₹{{ i.subtotal }}</li>
+    {% endfor %}
+</ul>
+<p>Total: <strong>₹{{ total }}</strong></p>
+
+<form method="post" action="{% url 'place_order' %}">
+    {% csrf_token %}
+    <button class="btn" type="submit">Place Order (Pay on Arrival)</button>
+</form>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

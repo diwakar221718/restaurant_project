@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Reserve Table</h2>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<form method="post">
+    {% csrf_token %}
+    <label>Date</label><br><input type="date" name="date" required><br>
+    <label>Time</label><br><input type="time" name="time" required><br>
+    <label>Persons</label><br><input type="number" name="persons" min="1" required><br><br>
+    <button class="btn">Reserve</button>
+</form>
+{% endblock %}

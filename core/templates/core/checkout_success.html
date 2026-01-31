@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+{% block title %}Order Placed{% endblock %}
+{% block content %}
+<div class="alert alert-success mt-4 text-center">
+    ✅ Your order #{{ order.id }} has been placed successfully!
+</div>
+<div class="text-center mt-3">
+    <a href="/orders/?phone={{ phone }}" class="btn btn-info">View My Orders</a>
+    <a href="/menu/" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endblock %}
